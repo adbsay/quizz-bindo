@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Latihan Bahasa Indonesia — Kelas XI SMK</title>
+<style>
+:root{--ink:#17212f;--muted:#697586;--line:#e7ebf0;--soft:#f6f8fa;--blue:#2463eb;--blue-dark:#1749bd;--green:#14804a;--red:#c33d3d;--white:#fff;--shadow:0 16px 48px rgba(18,35,60,.07)}
+*{box-sizing:border-box}
+html{min-height:100%;background:#fff}
+body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;line-height:1.55}
+button{font:inherit}
+.app{max-width:780px;margin:0 auto;min-height:100vh;padding:28px 22px 44px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 0 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.02em}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:#eef4ff;color:var(--blue);display:grid;place-items:center;font-size:18px}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:0}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:#5f6b7a;font-size:12px;font-weight:650;white-space:nowrap}
+main{padding-top:34px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:var(--blue);font-weight:750;margin-bottom:10px}
+h1{font-size:clamp(30px,5vw,43px);letter-spacing:-.045em;line-height:1.12;margin:0 0 14px}
+.lead{font-size:16px;color:#5d6878;max-width:610px;margin:0 0 24px}
+.card{border:1px solid var(--line);border-radius:19px;background:#fff;box-shadow:var(--shadow)}
+.intro-card{padding:23px;margin-top:24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.fact{background:var(--soft);border-radius:13px;padding:13px 14px}
+.fact strong{display:block;font-size:21px;letter-spacing:-.04em}
+.fact span{font-size:12px;color:var(--muted)}
+.note{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13px;color:#647184;margin:20px 0 0}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;transition:background .15s,transform .15s,opacity .15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--blue-dark)}
+.btn-secondary{background:#f1f4f8;color:#334155}
+.btn-secondary:hover:not(:disabled){background:#e8edf3}
+.btn-quiet{background:transparent;color:#647184;padding:10px 12px}
+.btn-quiet:hover{background:#f5f7fa}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;color:#697586;font-size:13px;font-weight:650}
+.progress-track{height:7px;border-radius:99px;background:#edf1f5;overflow:hidden;margin-bottom:27px}
+.progress-fill{height:100%;width:0;background:var(--blue);border-radius:99px;transition:width .25s}
+.question-card{padding:clamp(18px,4vw,29px)}
+.q-meta{display:flex;align-items:center;gap:9px;margin-bottom:17px;flex-wrap:wrap}
+.q-number{color:var(--blue);font-weight:800;font-size:13px}
+.topic{font-size:11px;color:#6b7483;background:#f2f5f8;border-radius:999px;padding:5px 9px;font-weight:700}
+.question-text{white-space:pre-wrap;font-size:18px;line-height:1.68;font-weight:650;letter-spacing:-.015em;margin-bottom:22px}
+.options{display:grid;gap:10px}
+.option{width:100%;display:flex;align-items:flex-start;gap:13px;text-align:left;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);cursor:pointer;transition:border .15s,background .15s,box-shadow .15s}
+.option:hover:not(:disabled){border-color:#a7bff8;background:#fbfdff}
+.option.selected{border:1.5px solid var(--blue);background:#f2f6ff;box-shadow:0 0 0 3px rgba(36,99,235,.07)}
+.option.correct{border-color:#76c69a;background:#f0fbf4}
+.option.wrong{border-color:#e4a0a0;background:#fff5f5}
+.option:disabled{cursor:default;opacity:1}
+.letter{width:29px;height:29px;min-width:29px;border-radius:9px;background:#f1f4f7;color:#566273;display:grid;place-items:center;font-size:12px;font-weight:800}
+.option.selected .letter{background:var(--blue);color:#fff}
+.option.correct .letter{background:#d8f2e2;color:var(--green)}
+.option.wrong .letter{background:#fbe0e0;color:var(--red)}
+.option-copy{padding-top:2px;font-size:14px;line-height:1.55}
+.feedback{margin-top:18px;border-radius:13px;padding:14px 16px;font-size:14px}
+.feedback.good{background:#f0fbf4;color:#17653d;border:1px solid #c6ebd3}
+.feedback.bad{background:#fff5f5;color:#943737;border:1px solid #f1cccc}
+.feedback strong{display:block;margin-bottom:4px}
+.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px;flex-wrap:wrap}
+.footer-meta{font-size:12px;color:var(--muted)}
+.result-card{padding:clamp(22px,4vw,34px);text-align:center;margin-top:4px}
+.score-ring{width:126px;height:126px;border-radius:50%;margin:5px auto 18px;display:grid;place-items:center;background:conic-gradient(var(--blue) var(--score),#edf1f5 0);position:relative}
+.score-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:white}
+.score-value{position:relative;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.stat{border:1px solid var(--line);border-radius:13px;padding:13px 8px}
+.stat strong{font-size:22px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.review-list{display:grid;gap:10px;margin-top:20px;text-align:left}
+details.review-item{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:#fff}
+details.review-item summary{cursor:pointer;font-weight:700;font-size:13px;line-height:1.5;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.review-item summary::-webkit-details-marker{display:none}
+.review-status{font-size:10px;border-radius:999px;padding:4px 7px;white-space:nowrap;font-weight:800;background:#f1f4f7;color:#667085}
+.review-status.ok{background:#eaf8ef;color:#187345}.review-status.no{background:#fff0f0;color:#aa3f3f}.review-status.skip{background:#f1f4f7;color:#647184}
+.review-body{font-size:13px;color:#5b6675;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.review-body p{margin:7px 0}
+.footer-note{text-align:center;font-size:12px;color:#9aa3af;margin:26px auto 0;max-width:640px}
+.hidden{display:none!important}
+@media(max-width:560px){.app{padding:17px 14px 32px}.topbar{padding-bottom:17px}.pill{font-size:11px}.facts{gap:8px}.fact{padding:11px 9px}.fact strong{font-size:18px}.fact span{font-size:11px}.question-text{font-size:16px}.option{padding:12px}.option-copy{font-size:13px}.quiz-footer{align-items:stretch}.quiz-footer .actions{margin-top:0;width:100%}.quiz-footer .actions .btn{flex:1}.footer-meta{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">Aa</div><div>Bahasa Indonesia<small>Latihan Ujian • Kelas XI SMK</small></div></div>
+    <div class="pill">40 soal pilihan ganda</div>
+  </header>
+  <main>
+    <section id="welcome">
+      <div class="eyebrow">Persiapan ujian</div>
+      <h1>Latihan dulu.<br>Masuk ujian lebih siap.</h1>
+      <p class="lead">Kerjakan 40 soal pilihan ganda berdasarkan kisi-kisi Bahasa Indonesia kelas XI. Soal dan pilihan jawabannya diacak setiap kali kamu memulai latihan.</p>
+      <div class="card intro-card">
+        <div class="facts">
+          <div class="fact"><strong>40</strong><span>soal latihan</span></div>
+          <div class="fact"><strong>2</strong><span>materi utama</span></div>
+          <div class="fact"><strong>A–E</strong><span>pilihan jawaban</span></div>
+        </div>
+        <p style="margin:0;font-weight:700">Materi yang dilatih</p>
+        <p style="margin:6px 0 0;color:#647184;font-size:14px">Teks argumentasi · Teks berita (5W+1H, struktur, unsur, dan kebahasaan)</p>
+        <div class="note">30 soal diadaptasi dari butir pada file kisi-kisi yang kamu unggah, ditambah 10 soal variasi dengan materi sejenis. Ini latihan prediksi, bukan jaminan soal ujian akan sama.</div>
+        <div class="actions"><button class="btn btn-primary" id="startBtn">Mulai latihan <span aria-hidden="true">→</span></button><span style="font-size:12px;color:#8a95a3">Satu soal per layar · Bisa kembali ke soal sebelumnya</span></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="hidden" aria-live="polite">
+      <div class="quiz-head"><span id="progressLabel">Soal 1 dari 40</span><span id="answeredLabel">0 terjawab</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="card question-card">
+        <div class="q-meta"><span class="q-number" id="qNumber">01 / 40</span><span class="topic" id="topicLabel">Teks argumentasi</span></div>
+        <div class="question-text" id="questionText"></div>
+        <div class="options" id="options"></div>
+        <div id="feedback" class="hidden"></div>
+        <div class="quiz-footer">
+          <div class="footer-meta" id="footerMeta">Pilih satu jawaban yang paling tepat.</div>
+          <div class="actions" style="margin-top:0">
+            <button class="btn btn-secondary" id="prevBtn">← Sebelumnya</button>
+            <button class="btn btn-quiet" id="skipBtn">Lewati</button>
+            <button class="btn btn-primary" id="checkBtn" disabled>Periksa jawaban</button>
+            <button class="btn btn-primary hidden" id="nextBtn">Soal berikutnya →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="hidden">
+      <div class="eyebrow">Latihan selesai</div>
+      <h1>Hasil latihanmu</h1>
+      <div class="card result-card">
+        <div class="score-ring" id="scoreRing"><div class="score-value" id="scoreValue">0%</div></div>
+        <h2 id="resultTitle" style="font-size:22px;letter-spacing:-.03em;margin:0 0 7px">Terus berlatih!</h2>
+        <p id="resultText" style="margin:0;color:#647184;font-size:14px">Hasil latihanmu akan tampil di sini.</p>
+        <div class="result-stats">
+          <div class="stat"><strong id="correctCount">0</strong><span>Benar</span></div>
+          <div class="stat"><strong id="wrongCount">0</strong><span>Salah</span></div>
+          <div class="stat"><strong id="skipCount">0</strong><span>Belum dijawab</span></div>
+        </div>
+        <div class="actions" style="justify-content:center"><button class="btn btn-primary" id="reviewBtn">Tinjau jawaban & pembahasan</button><button class="btn btn-secondary" id="retryBtn">Acak dan coba lagi</button></div>
+      </div>
+    </section>
+
+    <section id="review" class="hidden">
+      <div class="eyebrow">Evaluasi belajar</div>
+      <h1>Tinjau jawaban</h1>
+      <p class="lead" style="font-size:14px;margin-bottom:18px">Lihat jawabanmu, kunci jawaban, dan alasan singkat untuk setiap soal.</p>
+      <div id="reviewList" class="review-list"></div>
+      <div class="actions"><button class="btn btn-secondary" id="backResultsBtn">← Kembali ke hasil</button><button class="btn btn-primary" id="retryBtn2">Acak dan coba lagi</button></div>
+    </section>
+  </main>
+  <div class="footer-note">Latihan mandiri Bahasa Indonesia kelas XI SMK · Dapat dibuka offline setelah file disimpan.</div>
+</div>
+<script>
+const QUESTIONS = [{"id": "q01", "topic": "Teks argumentasi", "question": "Teks argumentasi adalah teks yang berisi....", "options": ["laporan hasil pengamatan terhadap suatu objek secara sistematis", "cerita lucu yang berisi sindiran terhadap suatu keadaan", "pendapat atau gagasan penulis yang disertai alasan, data, dan fakta untuk meyakinkan pembaca", "kisah rekaan yang berfokus pada satu konflik tokoh", "informasi tentang peristiwa terbaru yang disampaikan melalui media"], "correct": 2, "explanation": "Teks argumentasi menyampaikan pendapat atau gagasan yang diperkuat alasan, data, dan fakta agar pembaca yakin.", "source": true}, {"id": "q02", "topic": "Teks argumentasi", "question": "Struktur teks argumentasi yang benar adalah....", "options": ["tesis, argumentasi, dan penegasan ulang pendapat", "pernyataan umum, deskripsi bagian, dan deskripsi manfaat", "abstraksi, orientasi, krisis, reaksi, dan koda", "judul, teras berita, dan tubuh berita", "orientasi, komplikasi, evaluasi, resolusi, dan koda"], "correct": 0, "explanation": "Struktur teks argumentasi terdiri atas tesis, rangkaian argumentasi, lalu penegasan ulang pendapat.", "source": true}, {"id": "q03", "topic": "Teks argumentasi", "question": "Tesis dalam teks argumentasi adalah bagian yang berisi....", "options": ["fakta dan data yang digunakan untuk mendukung pendapat", "penegasan kembali pendapat di akhir teks", "gambaran latar tempat dan waktu kejadian", "ringkasan peristiwa dari awal sampai akhir", "pendapat atau pandangan penulis tentang suatu masalah"], "correct": 4, "explanation": "Tesis merupakan pernyataan pendapat atau posisi penulis terhadap masalah yang dibahas.", "source": true}, {"id": "q04", "topic": "Teks argumentasi", "question": "Bacalah teks berikut!\n\nPenggunaan kantong plastik sekali pakai sebaiknya dibatasi. Penelitian menunjukkan bahwa plastik membutuhkan ratusan tahun untuk terurai di dalam tanah. Sampah plastik yang terbuang ke laut juga membahayakan penyu dan ikan karena sering dikira makanan. Oleh karena itu, pemerintah dan masyarakat perlu bekerja sama mengurangi penggunaan kantong plastik sekali pakai.\n\nTesis pada teks tersebut adalah....", "options": ["sampah plastik harus dibuang ke laut agar cepat terurai", "penggunaan kantong plastik sekali pakai sebaiknya dibatasi", "kantong plastik sekali pakai lebih baik daripada kantong kain", "pemerintah harus menghentikan seluruh kegiatan industri", "penyu dan ikan sebaiknya dipelihara di rumah"], "correct": 1, "explanation": "Tesis terdapat pada kalimat pembuka, yaitu pendapat bahwa penggunaan kantong plastik sekali pakai sebaiknya dibatasi.", "source": true}, {"id": "q05", "topic": "Teks argumentasi", "question": "Bacalah teks berikut!\n\nPenggunaan kantong plastik sekali pakai sebaiknya dibatasi. Penelitian menunjukkan bahwa plastik membutuhkan ratusan tahun untuk terurai di dalam tanah. Sampah plastik yang terbuang ke laut juga membahayakan penyu dan ikan karena sering dikira makanan. Oleh karena itu, pemerintah dan masyarakat perlu bekerja sama mengurangi penggunaan kantong plastik sekali pakai.\n\nArgumen yang mendukung tesis pada teks tersebut adalah....", "options": ["plastik harganya mahal dan sulit diperoleh", "kantong plastik tidak dapat menampung barang berat", "plastik hanya dihasilkan oleh pabrik di luar negeri", "plastik sangat lama terurai dan sampah plastik di laut membahayakan hewan laut", "sampah plastik mudah diolah menjadi pupuk"], "correct": 3, "explanation": "Alasan pendukung yang benar adalah fakta tentang lamanya plastik terurai dan dampaknya terhadap hewan laut.", "source": true}, {"id": "q06", "topic": "Teks argumentasi", "question": "Bacalah teks berikut!\n\nPenggunaan kantong plastik sekali pakai sebaiknya dibatasi. Penelitian menunjukkan bahwa plastik membutuhkan ratusan tahun untuk terurai di dalam tanah. Sampah plastik yang terbuang ke laut juga membahayakan penyu dan ikan karena sering dikira makanan. Oleh karena itu, pemerintah dan masyarakat perlu bekerja sama mengurangi penggunaan kantong plastik sekali pakai.\n\nPenegasan ulang pada teks tersebut berisi....", "options": ["ajakan agar pemerintah dan masyarakat bekerja sama mengurangi penggunaan kantong plastik sekali pakai", "data penelitian tentang lamanya plastik terurai", "dampak sampah plastik bagi penyu dan ikan", "pendapat bahwa kantong plastik perlu diperbanyak", "pengenalan jenis-jenis plastik yang beredar"], "correct": 0, "explanation": "Penegasan ulang merangkum atau menegaskan kembali pendapat penulis, yakni perlunya kerja sama mengurangi plastik sekali pakai.", "source": true}, {"id": "q07", "topic": "Teks argumentasi", "question": "Bacalah teks berikut!\n\nPenggunaan kantong plastik sekali pakai sebaiknya dibatasi. Penelitian menunjukkan bahwa plastik membutuhkan ratusan tahun untuk terurai di dalam tanah. Sampah plastik yang terbuang ke laut juga membahayakan penyu dan ikan karena sering dikira makanan. Oleh karena itu, pemerintah dan masyarakat perlu bekerja sama mengurangi penggunaan kantong plastik sekali pakai.\n\nKata penghubung 'oleh karena itu' pada kalimat terakhir menyatakan hubungan....", "options": ["pertentangan", "perbandingan", "sebab-akibat (simpulan)", "waktu", "syarat"], "correct": 2, "explanation": "'Oleh karena itu' digunakan untuk menarik simpulan atau menyatakan akibat berdasarkan alasan sebelumnya.", "source": true}, {"id": "q08", "topic": "Teks argumentasi", "question": "Kalimat berikut yang merupakan fakta adalah....", "options": ["Sebaiknya semua pabrik plastik segera ditutup.", "Kantong plastik adalah penemuan terburuk sepanjang masa.", "Pasti masyarakat tidak akan mau mengurangi penggunaan plastik.", "Berbelanja tanpa kantong plastik tentu lebih menyenangkan.", "Plastik membutuhkan ratusan tahun untuk terurai di dalam tanah."], "correct": 4, "explanation": "Fakta dapat dibuktikan atau diperiksa kebenarannya. Pilihan lain berisi penilaian atau pendapat.", "source": true}, {"id": "q09", "topic": "Teks argumentasi", "question": "Ciri kebahasaan teks argumentasi adalah....", "options": ["banyak menggunakan dialog antartokoh dan bahasa kiasan", "menggunakan konjungsi kausalitas dan kata-kata yang menyatakan pendapat", "banyak menggunakan kata arkais seperti alkisah dan syahdan", "menggunakan kalimat definisi dan istilah ilmiah tanpa pendapat penulis", "menggunakan kalimat seru dan perintah di seluruh bagian teks"], "correct": 1, "explanation": "Teks argumentasi lazim memakai kata yang menyatakan pendapat serta konjungsi sebab-akibat seperti karena, sebab, dan oleh karena itu.", "source": true}, {"id": "q10", "topic": "Teks argumentasi", "question": "Tesis: “Siswa sebaiknya tidak membawa ponsel ke sekolah.”\nPernyataan yang paling tepat sebagai argumen pendukung tesis tersebut adalah....", "options": ["Ponsel adalah barang yang harganya cukup mahal.", "Banyak siswa memiliki ponsel keluaran terbaru.", "Ponsel pertama kali ditemukan beberapa puluh tahun lalu.", "Hasil survei sebuah sekolah menunjukkan konsentrasi belajar siswa menurun ketika ponsel digunakan saat pelajaran.", "Sebagian siswa menyukai ponsel berwarna hitam."], "correct": 3, "explanation": "Argumen yang kuat harus relevan dengan tesis dan didukung bukti. Hasil survei tentang konsentrasi belajar mendukung pembatasan ponsel.", "source": true}, {"id": "q11", "topic": "Teks argumentasi", "question": "Pernyataan yang tepat sebagai tesis dalam teks argumentasi tentang kebiasaan membaca adalah....", "options": ["Kemarin saya membeli buku cerita di toko dekat rumah.", "Kebiasaan membaca buku harus ditanamkan pada anak sejak usia dini.", "Buku adalah lembaran kertas yang dijilid menjadi satu.", "Perpustakaan sekolah buka pukul tujuh pagi.", "Seorang anak membaca buku di bawah pohon."], "correct": 1, "explanation": "Tesis menyatakan sikap atau pendapat yang akan dipertahankan melalui alasan dan bukti.", "source": true}, {"id": "q12", "topic": "Teks argumentasi", "question": "Bacalah teks berikut!\n\nSiswa sebaiknya tidak diizinkan membawa ponsel ke sekolah. Penggunaan ponsel saat jam pelajaran dapat mengganggu konsentrasi belajar. Hasil survei di sejumlah sekolah menunjukkan bahwa nilai siswa yang sering bermain gawai di kelas cenderung menurun. Selain itu, ponsel dapat menjadi sarana perundungan di dunia maya dan membuka peluang untuk mencontek. Dengan demikian, sekolah perlu menerapkan aturan pembatasan ponsel secara tegas.\n\nData yang digunakan penulis untuk memperkuat pendapatnya adalah....", "options": ["pernyataan kepala sekolah tentang harga ponsel", "jumlah ponsel yang dijual di toko dalam setahun", "wawancara dengan produsen ponsel terkenal", "catatan kehadiran siswa selama satu semester", "hasil survei yang menunjukkan nilai siswa yang sering bermain gawai di kelas cenderung menurun"], "correct": 4, "explanation": "Teks secara langsung menyebut hasil survei tentang kecenderungan penurunan nilai siswa yang sering bermain gawai.", "source": true}, {"id": "q13", "topic": "Teks argumentasi", "question": "Bacalah teks berikut!\n\nSiswa sebaiknya tidak diizinkan membawa ponsel ke sekolah. Penggunaan ponsel saat jam pelajaran dapat mengganggu konsentrasi belajar. Hasil survei di sejumlah sekolah menunjukkan bahwa nilai siswa yang sering bermain gawai di kelas cenderung menurun. Selain itu, ponsel dapat menjadi sarana perundungan di dunia maya dan membuka peluang untuk mencontek. Dengan demikian, sekolah perlu menerapkan aturan pembatasan ponsel secara tegas.\n\nKalimat 'Dengan demikian, sekolah perlu menerapkan aturan pembatasan ponsel secara tegas' termasuk struktur....", "options": ["penegasan ulang", "tesis", "argumentasi", "orientasi", "abstraksi"], "correct": 0, "explanation": "Frasa 'Dengan demikian' menandai simpulan atau penegasan ulang atas pendapat dan alasan yang telah disampaikan.", "source": true}, {"id": "q14", "topic": "Teks argumentasi", "question": "Tesis: “Siswa sebaiknya tidak diizinkan membawa ponsel ke sekolah.”\nPernyataan berikut yang melemahkan tesis tersebut adalah....", "options": ["Ponsel dapat mengganggu konsentrasi belajar siswa saat jam pelajaran.", "Ponsel membuka peluang siswa mencontek saat ujian.", "Ponsel dapat menjadi sarana perundungan di dunia maya.", "Ponsel membantu siswa mencari materi pelajaran dengan cepat dan mudah.", "Siswa yang sering bermain gawai cenderung mengalami penurunan nilai."], "correct": 3, "explanation": "Pernyataan bahwa ponsel membantu mencari materi pelajaran merupakan alasan yang mendukung penggunaan ponsel, sehingga melemahkan larangan total.", "source": true}, {"id": "q15", "topic": "Teks argumentasi", "question": "Kata penghubung yang tepat untuk melengkapi kalimat berikut adalah....\nBanyak orang menyukai makanan cepat saji, ... makanan itu kurang baik bagi kesehatan jika dikonsumsi berlebihan.", "options": ["sehingga", "agar", "namun", "ketika", "apabila"], "correct": 2, "explanation": "'Namun' menyatakan pertentangan antara kesukaan terhadap makanan cepat saji dan dampak kesehatannya.", "source": true}, {"id": "q16", "topic": "Teks argumentasi", "question": "Data dan fakta dalam teks argumentasi berfungsi untuk....", "options": ["menghibur pembaca dengan cerita yang menarik", "menggambarkan latar tempat dan suasana", "menyindir pihak yang tidak sependapat", "menggantikan pendapat penulis", "memperkuat pendapat penulis sehingga pembaca yakin"], "correct": 4, "explanation": "Data dan fakta menjadi bukti pendukung agar pendapat penulis lebih meyakinkan.", "source": true}, {"id": "q17", "topic": "Teks argumentasi", "question": "Teks argumentasi berbeda dengan teks narasi karena teks argumentasi....", "options": ["berisi pendapat yang didukung alasan dan bukti, bukan rangkaian peristiwa yang dialami tokoh", "berisi rangkaian peristiwa yang dialami tokoh", "bertujuan menghibur pembaca dengan cerita rekaan", "menggunakan alur maju dan latar yang detail", "menonjolkan watak tokoh melalui dialog"], "correct": 0, "explanation": "Teks argumentasi berfokus pada pendapat dan pembuktiannya, sedangkan narasi menyajikan rangkaian peristiwa.", "source": true}, {"id": "q18", "topic": "Teks berita", "question": "Berita adalah....", "options": ["karangan rekaan yang berfokus pada satu konflik tokoh", "tulisan yang berisi pendapat penulis disertai argumentasi", "laporan tentang peristiwa atau fakta terbaru yang penting dan menarik serta disebarkan melalui media", "cerita lucu yang mengandung kritik", "karya sastra lama yang berisi kisah istana"], "correct": 2, "explanation": "Berita menyampaikan peristiwa atau fakta yang aktual, penting, menarik, dan dipublikasikan melalui media.", "source": true}, {"id": "q19", "topic": "Teks berita", "question": "Unsur-unsur berita (5W + 1H) adalah....", "options": ["apa, siapa, kapan, di mana, mengapa, dan bagaimana", "tema, tokoh, alur, latar, dan amanat", "tesis, argumen, dan penegasan ulang", "judul, penulis, penerbit, tahun terbit, dan halaman", "abstraksi, orientasi, krisis, reaksi, dan koda"], "correct": 0, "explanation": "5W+1H terdiri atas what (apa), who (siapa), when (kapan), where (di mana), why (mengapa), dan how (bagaimana).", "source": true}, {"id": "q20", "topic": "Teks berita", "question": "Struktur teks berita yang tepat adalah....", "options": ["tesis, argumentasi, dan penegasan ulang", "abstraksi, orientasi, krisis, reaksi, dan koda", "pernyataan umum, deskripsi bagian, dan deskripsi manfaat", "orientasi, komplikasi, dan resolusi", "judul, teras berita, dan tubuh berita"], "correct": 4, "explanation": "Dalam kisi-kisi ini, struktur berita dirumuskan sebagai judul, teras berita (lead), dan tubuh berita.", "source": true}, {"id": "q21", "topic": "Teks berita", "question": "Bacalah teks berikut!\n\nBanjir Rendam 300 Rumah di Sukamaju\n\nSUKAMAJU – Sebanyak 300 rumah di Kecamatan Sukamaju terendam banjir setelah hujan deras mengguyur wilayah itu sejak Sabtu (14/11) sore. Ketinggian air mencapai satu meter dan membuat sekitar 1.000 warga mengungsi ke gedung sekolah terdekat. Banjir dipicu meluapnya Sungai Cimanis akibat saluran air yang tersumbat sampah. Petugas gabungan telah menyalurkan makanan dan selimut kepada para pengungsi.\n\nUnsur kapan pada teks berita tersebut adalah....", "options": ["Minggu pagi", "Sabtu (14/11) sore", "Jumat (13/11) malam", "sejak satu pekan lalu", "Senin (16/11) siang"], "correct": 1, "explanation": "Keterangan waktu disebutkan secara jelas pada kalimat pertama: sejak Sabtu (14/11) sore.", "source": true}, {"id": "q22", "topic": "Teks berita", "question": "Bacalah teks berikut!\n\nBanjir Rendam 300 Rumah di Sukamaju\n\nSUKAMAJU – Sebanyak 300 rumah di Kecamatan Sukamaju terendam banjir setelah hujan deras mengguyur wilayah itu sejak Sabtu (14/11) sore. Ketinggian air mencapai satu meter dan membuat sekitar 1.000 warga mengungsi ke gedung sekolah terdekat. Banjir dipicu meluapnya Sungai Cimanis akibat saluran air yang tersumbat sampah. Petugas gabungan telah menyalurkan makanan dan selimut kepada para pengungsi.\n\nUnsur mengapa pada teks berita tersebut adalah....", "options": ["warga sengaja membuka pintu air sungai", "bendungan di hulu sungai jebol", "Sungai Cimanis meluap akibat saluran air tersumbat sampah", "petugas terlambat menyalurkan bantuan", "gedung sekolah tidak mampu menampung pengungsi"], "correct": 2, "explanation": "Penyebab banjir dijelaskan dalam kalimat: Sungai Cimanis meluap akibat saluran air yang tersumbat sampah.", "source": true}, {"id": "q23", "topic": "Teks berita", "question": "Bacalah teks berikut!\n\nBanjir Rendam 300 Rumah di Sukamaju\n\nSUKAMAJU – Sebanyak 300 rumah di Kecamatan Sukamaju terendam banjir setelah hujan deras mengguyur wilayah itu sejak Sabtu (14/11) sore. Ketinggian air mencapai satu meter dan membuat sekitar 1.000 warga mengungsi ke gedung sekolah terdekat. Banjir dipicu meluapnya Sungai Cimanis akibat saluran air yang tersumbat sampah. Petugas gabungan telah menyalurkan makanan dan selimut kepada para pengungsi.\n\nTeras berita pada teks tersebut berisi....", "options": ["bantuan yang disalurkan petugas kepada pengungsi", "perkiraan waktu surutnya banjir", "pendapat warga tentang kinerja pemerintah", "informasi pokok bahwa 300 rumah terendam banjir setelah hujan deras", "riwayat banjir di kecamatan itu sepuluh tahun terakhir"], "correct": 3, "explanation": "Teras berita menyajikan inti peristiwa dan informasi paling penting di bagian awal berita.", "source": true}, {"id": "q24", "topic": "Teks berita", "question": "Ciri judul berita yang baik adalah....", "options": ["panjang dan berbentuk kalimat tanya yang berbelit", "singkat, padat, dan menggambarkan isi berita", "memakai bahasa kiasan agar pembaca penasaran", "berisi pendapat penulis tentang peristiwa", "memuat seluruh isi berita secara rinci"], "correct": 1, "explanation": "Judul berita yang baik ringkas, jelas, dan mewakili pokok peristiwa yang diberitakan.", "source": true}, {"id": "q25", "topic": "Teks berita", "question": "Ciri kebahasaan teks berita adalah....", "options": ["menggunakan bahasa kiasan dan majas secara berlebihan", "menggunakan kata ganti aku dan kamu sebagai pelaku", "banyak menggunakan kata arkais seperti alkisah dan syahdan", "memakai kalimat retoris dan seruan untuk menyindir", "menggunakan kalimat efektif, bahasa baku, bersifat objektif, dan memuat kutipan langsung narasumber"], "correct": 4, "explanation": "Bahasa berita mengutamakan kalimat efektif, bahasa baku, objektivitas, dan dapat memuat kutipan narasumber.", "source": true}, {"id": "q26", "topic": "Teks berita", "question": "Kalimat berikut yang tidak sesuai dengan kaidah penulisan berita adalah....", "options": ["Menurut saya, pemerintah kota memang tidak peduli terhadap warganya.", "Banjir merendam 300 rumah di Kecamatan Sukamaju.", "Ketinggian air mencapai satu meter.", "Sebanyak 1.000 warga mengungsi ke gedung sekolah.", "Petugas gabungan menyalurkan makanan dan selimut."], "correct": 0, "explanation": "Kalimat 'Menurut saya' menunjukkan opini pribadi wartawan, bukan penyampaian fakta secara objektif.", "source": true}, {"id": "q27", "topic": "Teks berita", "question": "Bacalah teks berikut!\n\nBanjir Rendam 300 Rumah di Sukamaju\n\nSUKAMAJU – Sebanyak 300 rumah di Kecamatan Sukamaju terendam banjir setelah hujan deras mengguyur wilayah itu sejak Sabtu (14/11) sore. Ketinggian air mencapai satu meter dan membuat sekitar 1.000 warga mengungsi ke gedung sekolah terdekat. Banjir dipicu meluapnya Sungai Cimanis akibat saluran air yang tersumbat sampah. Petugas gabungan telah menyalurkan makanan dan selimut kepada para pengungsi.\n\nKata 'mengungsi' pada teks tersebut bermakna....", "options": ["berlibur ke tempat wisata", "pindah rumah secara permanen", "bekerja di luar daerah", "berpindah ke tempat yang aman untuk sementara waktu", "berkunjung ke rumah kerabat"], "correct": 3, "explanation": "Mengungsi berarti berpindah sementara ke tempat yang lebih aman karena keadaan berbahaya atau darurat.", "source": true}, {"id": "q28", "topic": "Teks berita", "question": "Perhatikan kutipan berikut!\n“Air naik sangat cepat sekitar pukul 21.00, kami hanya sempat menyelamatkan dokumen penting,” kata Rahmat (45), warga setempat.\nFungsi kutipan tersebut dalam teks berita adalah....", "options": ["menunjukkan pendapat pribadi wartawan", "menghibur pembaca dengan cerita lucu", "memperkuat kebenaran informasi melalui pernyataan narasumber", "menggambarkan latar tempat secara rinci", "mengajak pembaca membantu korban banjir"], "correct": 2, "explanation": "Kutipan langsung menghadirkan keterangan narasumber untuk memperkuat dan memperjelas informasi berita.", "source": true}, {"id": "q29", "topic": "Teks berita", "question": "Berita bersifat aktual artinya....", "options": ["didasarkan pada kejadian nyata", "baru terjadi atau sedang hangat dibicarakan", "berisi hal yang berdampak pada banyak orang", "memiliki kedekatan dengan pembaca", "berisi hal yang tidak biasa terjadi"], "correct": 1, "explanation": "Aktual berarti baru terjadi atau sedang menjadi perhatian dan perbincangan.", "source": true}, {"id": "q30", "topic": "Teks berita", "question": "Penulisan berita dengan pola piramida terbalik berarti....", "options": ["informasi kurang penting disajikan lebih dulu", "semua informasi disajikan dengan bobot yang sama", "kesimpulan penulis diletakkan di awal berita", "peristiwa diceritakan dari akhir ke awal", "informasi terpenting disajikan di awal, kemudian diikuti informasi yang kurang penting"], "correct": 4, "explanation": "Piramida terbalik menyajikan informasi terpenting pada bagian awal, disusul rincian yang tingkat kepentingannya lebih rendah.", "source": true}, {"id": "q31", "topic": "Teks argumentasi", "question": "Pernyataan berikut yang termasuk fakta adalah....", "options": ["Membaca buku adalah kegiatan paling menyenangkan.", "Semua siswa pasti lebih suka belajar di luar kelas.", "Perpustakaan sekolah memiliki 1.250 buku berdasarkan data inventaris bulan ini.", "Sekolah seharusnya menambah waktu istirahat.", "Menurut saya, buku cetak lebih menarik daripada buku digital."], "correct": 2, "explanation": "Jumlah koleksi berdasarkan inventaris merupakan informasi yang dapat diperiksa melalui data sekolah.", "source": false}, {"id": "q32", "topic": "Teks argumentasi", "question": "Perhatikan pendapat berikut: “Kegiatan praktik perlu diperbanyak dalam pembelajaran kejuruan.” Bukti yang paling kuat untuk mendukung pendapat tersebut adalah....", "options": ["Sebagian siswa menyukai ruang praktik yang luas.", "Data penilaian menunjukkan keterampilan siswa meningkat setelah mengikuti lebih banyak sesi praktik.", "Ruang praktik dicat dengan warna yang menarik.", "Banyak sekolah memiliki papan nama jurusan.", "Beberapa siswa membawa alat tulis baru."], "correct": 1, "explanation": "Bukti paling kuat adalah data hasil penilaian yang berhubungan langsung dengan peningkatan keterampilan.", "source": false}, {"id": "q33", "topic": "Teks argumentasi", "question": "Kalimat yang paling tepat menjadi tesis untuk topik kebersihan lingkungan sekolah adalah....", "options": ["Petugas kebersihan datang pukul enam pagi.", "Tempat sampah berada di dekat ruang guru.", "Kemarin siswa membersihkan halaman sekolah.", "Sekolah perlu membiasakan pemilahan sampah agar lingkungan tetap bersih dan sehat.", "Sampah terdiri atas beberapa jenis."], "correct": 3, "explanation": "Tesis menyatakan pendapat yang jelas dan dapat dikembangkan dengan alasan serta bukti.", "source": false}, {"id": "q34", "topic": "Teks argumentasi", "question": "Kata penghubung yang menunjukkan hubungan sebab dalam kalimat argumentasi adalah....", "options": ["meskipun", "tetapi", "karena", "kemudian", "sementara"], "correct": 2, "explanation": "Kata 'karena' memperkenalkan alasan atau penyebab suatu keadaan.", "source": false}, {"id": "q35", "topic": "Teks argumentasi", "question": "Kalimat yang merupakan penegasan ulang pendapat adalah....", "options": ["Sampah plastik banyak ditemukan di selokan.", "Menurut hasil pengamatan, selokan tersumbat setelah hujan.", "Sampah plastik sulit terurai di alam.", "Beberapa warga telah mengikuti kerja bakti.", "Oleh sebab itu, kebiasaan mengurangi plastik sekali pakai perlu terus diterapkan."], "correct": 4, "explanation": "Penegasan ulang menegaskan kembali sikap penulis, sering ditandai simpulan seperti 'oleh sebab itu'.", "source": false}, {"id": "q36", "topic": "Teks berita", "question": "Bacalah kutipan berita berikut!\n“Petugas BPBD mengevakuasi 25 warga dari Desa Harapan pada Senin pagi setelah debit sungai meningkat.”\nUnsur siapa (who) dalam kutipan tersebut adalah....", "options": ["Senin pagi", "Desa Harapan", "25 warga", "debit sungai meningkat", "Petugas BPBD"], "correct": 4, "explanation": "Unsur siapa menunjukkan pelaku atau pihak yang melakukan tindakan, yaitu petugas BPBD.", "source": false}, {"id": "q37", "topic": "Teks berita", "question": "Bacalah kutipan berita berikut!\n“Pemeriksaan kesehatan gratis digelar di Balai Desa Mekar Jaya pada Jumat pagi.”\nUnsur di mana (where) dalam kutipan tersebut adalah....", "options": ["Jumat pagi", "Balai Desa Mekar Jaya", "pemeriksaan kesehatan gratis", "petugas kesehatan", "warga desa"], "correct": 1, "explanation": "Unsur di mana menanyakan lokasi berlangsungnya peristiwa, yaitu Balai Desa Mekar Jaya.", "source": false}, {"id": "q38", "topic": "Teks berita", "question": "Bacalah kutipan berita berikut!\n“Dinas Perhubungan mengalihkan arus kendaraan dengan memasang rambu sementara dan mengerahkan petugas di persimpangan.”\nUnsur bagaimana (how) ditunjukkan oleh....", "options": ["Dinas Perhubungan", "arus kendaraan", "di persimpangan", "dengan memasang rambu sementara dan mengerahkan petugas", "pada hari libur"], "correct": 3, "explanation": "Unsur bagaimana menjelaskan cara atau proses peristiwa dilakukan.", "source": false}, {"id": "q39", "topic": "Teks berita", "question": "Sebuah berita membahas kebakaran pasar yang menyebabkan puluhan kios rusak. Informasi yang paling tepat ditempatkan pada teras berita adalah....", "options": ["cerita masa kecil salah satu pedagang", "riwayat pembangunan pasar sejak pertama dibuka", "informasi inti tentang kebakaran, lokasi, waktu, dan dampak utama", "pendapat pribadi penulis mengenai desain pasar", "daftar lengkap nama seluruh pedagang di pasar"], "correct": 2, "explanation": "Teras berita memuat inti peristiwa dan unsur paling penting agar pembaca segera memahami pokok berita.", "source": false}, {"id": "q40", "topic": "Teks berita", "question": "Dalam berita, pertanyaan 'mengapa peristiwa itu terjadi?' digunakan untuk menemukan unsur....", "options": ["what (apa)", "who (siapa)", "when (kapan)", "where (di mana)", "why (mengapa)"], "correct": 4, "explanation": "Pertanyaan 'mengapa' menanyakan penyebab atau alasan terjadinya peristiwa.", "source": false}];
+const letters = ["A","B","C","D","E"];
+const $ = (id) => document.getElementById(id);
+let quizQuestions = [];
+let current = 0;
+
+function shuffle(list){
+  const a = [...list];
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function newSession(){
+  quizQuestions = shuffle(QUESTIONS).map(q => ({
+    ...q,
+    options: shuffle(q.options.map((text, index) => ({text, isCorrect:index===q.correct}))),
+    selected: null,
+    checked: false,
+    isCorrect: null
+  }));
+  // Bila susunan kebetulan persis sama dengan sesi terakhir, ubah lagi.
+  const signature = () => quizQuestions.map(q => q.id+":"+q.options.map(o=>o.isCorrect?"1":"0").join("")).join("|");
+  try {
+    const previous = localStorage.getItem("indoXI_last_order");
+    if(previous && previous === signature()){
+      [quizQuestions[0],quizQuestions[1]] = [quizQuestions[1],quizQuestions[0]];
+      [quizQuestions[0].options[0],quizQuestions[0].options[1]] = [quizQuestions[0].options[1],quizQuestions[0].options[0]];
+    }
+    localStorage.setItem("indoXI_last_order", signature());
+  } catch(e) {}
+  current = 0;
+  showSection("quiz");
+  renderQuestion();
+}
+function showSection(name){
+  ["welcome","quiz","results","review"].forEach(s => $(s).classList.toggle("hidden", s!==name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function answeredCount(){return quizQuestions.filter(q=>q.checked).length;}
+function renderQuestion(){
+  const q = quizQuestions[current];
+  const n = current+1;
+  $("progressLabel").textContent = `Soal ${n} dari ${quizQuestions.length}`;
+  $("answeredLabel").textContent = `${answeredCount()} terjawab`;
+  $("progressFill").style.width = `${(n/quizQuestions.length)*100}%`;
+  $("qNumber").textContent = `${String(n).padStart(2,"0")} / 40`;
+  $("topicLabel").textContent = q.topic;
+  $("questionText").textContent = q.question;
+  const options = $("options"); options.innerHTML = "";
+  q.options.forEach((opt, index) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option";
+    if(q.selected===index) btn.classList.add("selected");
+    if(q.checked && opt.isCorrect) btn.classList.add("correct");
+    if(q.checked && q.selected===index && !opt.isCorrect) btn.classList.add("wrong");
+    btn.disabled = q.checked;
+    const letter = document.createElement("span"); letter.className="letter"; letter.textContent=letters[index];
+    const copy = document.createElement("span"); copy.className="option-copy"; copy.textContent=opt.text;
+    btn.append(letter,copy);
+    btn.addEventListener("click",()=>{q.selected=index;renderQuestion();});
+    options.appendChild(btn);
+  });
+  const feedback = $("feedback");
+  feedback.className = "hidden"; feedback.innerHTML="";
+  if(q.checked){
+    const correctOption = q.options.findIndex(o=>o.isCorrect);
+    feedback.className = `feedback ${q.isCorrect?"good":"bad"}`;
+    const title = document.createElement("strong");
+    title.textContent = q.isCorrect ? "Benar! Jawabanmu tepat." : `Belum tepat. Jawaban benar: ${letters[correctOption]}.`;
+    const detail = document.createElement("span"); detail.textContent = q.explanation;
+    feedback.append(title,detail);
+  }
+  $("prevBtn").disabled = current===0;
+  $("skipBtn").classList.toggle("hidden", q.checked);
+  $("checkBtn").classList.toggle("hidden", q.checked);
+  $("checkBtn").disabled = q.selected===null;
+  $("nextBtn").classList.toggle("hidden", !q.checked);
+  $("nextBtn").textContent = current===quizQuestions.length-1 ? "Lihat hasil →" : "Soal berikutnya →";
+  $("footerMeta").textContent = q.checked ? (q.isCorrect ? "Jawaban sudah tersimpan." : "Pelajari pembahasannya sebelum lanjut.") : "Pilih satu jawaban yang paling tepat.";
+}
+function checkAnswer(){
+  const q=quizQuestions[current];
+  if(q.selected===null) return;
+  q.checked=true;
+  q.isCorrect=!!q.options[q.selected].isCorrect;
+  renderQuestion();
+}
+function goNext(){
+  if(current < quizQuestions.length-1){current++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+  else showResults();
+}
+function skipQuestion(){
+  if(current < quizQuestions.length-1){current++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+  else showResults();
+}
+function showResults(){
+  const correct=quizQuestions.filter(q=>q.checked&&q.isCorrect).length;
+  const wrong=quizQuestions.filter(q=>q.checked&&!q.isCorrect).length;
+  const skipped=quizQuestions.length-correct-wrong;
+  const score=Math.round(correct/quizQuestions.length*100);
+  $("scoreValue").textContent=score+"%";
+  $("scoreRing").style.setProperty("--score",score+"%");
+  $("correctCount").textContent=correct;
+  $("wrongCount").textContent=wrong;
+  $("skipCount").textContent=skipped;
+  $("resultTitle").textContent=score>=85?"Bagus sekali!":score>=70?"Sudah cukup baik!":score>=50?"Sedikit lagi, terus latihan!":"Ayo ulangi materi inti!";
+  $("resultText").textContent=`Kamu menjawab benar ${correct} dari 40 soal. Buka pembahasan untuk menguatkan bagian yang masih keliru.`;
+  showSection("results");
+}
+function showReview(){
+  const list=$("reviewList"); list.innerHTML="";
+  quizQuestions.forEach((q,i)=>{
+    const correctIndex=q.options.findIndex(o=>o.isCorrect);
+    const userText=q.checked?`${letters[q.selected]}. ${q.options[q.selected].text}`:"Belum dijawab";
+    const correctText=`${letters[correctIndex]}. ${q.options[correctIndex].text}`;
+    const status=q.checked?(q.isCorrect?"Benar":"Perlu dipelajari"):"Dilewati";
+    const cls=q.checked?(q.isCorrect?"ok":"no"):"skip";
+    const details=document.createElement("details"); details.className="review-item";
+    const summary=document.createElement("summary");
+    const tag=document.createElement("span"); tag.className=`review-status ${cls}`; tag.textContent=status;
+    const text=document.createElement("span"); text.textContent=`${String(i+1).padStart(2,"0")}. ${q.question.split("\n")[0]}`;
+    summary.append(tag,text);
+    const body=document.createElement("div"); body.className="review-body";
+    const p1=document.createElement("p"); p1.textContent="Jawabanmu: "+userText;
+    const p2=document.createElement("p"); p2.textContent="Kunci jawaban: "+correctText;
+    const p3=document.createElement("p"); p3.textContent="Pembahasan: "+q.explanation;
+    body.append(p1,p2,p3); details.append(summary,body); list.appendChild(details);
+  });
+  showSection("review");
+}
+$("startBtn").addEventListener("click",newSession);
+$("retryBtn").addEventListener("click",newSession);
+$("retryBtn2").addEventListener("click",newSession);
+$("checkBtn").addEventListener("click",checkAnswer);
+$("nextBtn").addEventListener("click",goNext);
+$("skipBtn").addEventListener("click",skipQuestion);
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}});
+$("reviewBtn").addEventListener("click",showReview);
+$("backResultsBtn").addEventListener("click",()=>showSection("results"));
+</script>
+</body>
+</html>
